@@ -30,6 +30,7 @@ button{background:linear-gradient(135deg,#263c86,#602b91);border:1px solid #8299
 <div id="chatPanel"><div style="display:flex;justify-content:space-between;align-items:center"><b style="color:#9cecff">💬 GALAXY CHAT</b><button id="chatClose" style="padding:4px 9px">✕</button></div><div id="chatStatus">Connecting to chat…</div><div id="chatMessages"><div class="msg">Welcome, Explorer! Be kind and do not share personal information.</div></div><div id="chatInputRow"><input id="chatInput" maxlength="160" placeholder="Type a message…" autocomplete="off"><button id="chatSend">Send</button></div></div>
 <div id="start"><div class="startbox"><h1>GALAXY EXPLORER</h1><p>Explore the stars, collect credits, defeat cosmic bosses and discover the hidden ??? rarity!</p><p><b>WASD / Arrow keys</b> to fly · <b>Space</b> to fire</p><button id="begin" onclick="window.dispatchEvent(new Event('galaxy-begin'))">🚀 BEGIN EXPLORATION</button></div></div>
 </main></div>
+<script>window.addEventListener('error',function(e){var box=document.getElementById('start');if(box){var p=box.querySelector('p');if(p)p.textContent='Game startup error: '+(e.message||'Unknown error')+'. Please refresh the page.';}});window.addEventListener('unhandledrejection',function(e){var box=document.getElementById('start');if(box){var p=box.querySelector('p');if(p)p.textContent='Game connection error. Please refresh the page.';}});</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const main=document.querySelector('main');
